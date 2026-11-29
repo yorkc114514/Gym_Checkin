@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><!-- 開始 HTML 文件並指定語系 -->
+  <head><!-- 開始文件標題、樣式與模組設定 -->
+    <meta charset="UTF-8" /><!-- 指定文件字元編碼，正確顯示中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><!-- 設定裝置寬度與初始縮放，讓手機使用響應式版面 -->
+    <title>總覽圖表｜運動科學實驗室簽到系統</title><!-- 設定瀏覽器分頁標題 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+    /><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+    <link rel="stylesheet" href="./assets/styles.css" /><!-- 載入 ./assets/styles.css 樣式或外部資源 -->
+    <script type="module" src="./assets/pages/overview.js"></script><!-- 載入 ./assets/pages/overview.js 頁面程式；module 會使用 ES 模組相依關係 -->
+  </head><!-- 結束 head 容器或文字區塊 -->
+  <body data-page="overview" data-title="借用狀態｜總覽圖表"><!-- 開始可見頁面並提供頁面識別資訊 -->
+    <main class="page-container overview-page"><!-- 開始頁面主要內容 -->
+      <div class="page-heading"><!-- 建立版面容器 -->
+        <h1>借用人員總覽圖表</h1><!-- 顯示頁面主標題 -->
+        <p>以同一時間軸對照實際簽到／簽退時間與 Google Calendar 預約時段。</p><!-- 顯示操作說明或提示 -->
+      </div><!-- 結束 div 容器或文字區塊 -->
+
+      <section class="card overview-chart-card"><!-- 建立功能內容區 -->
+        <div class="overview-chart-heading"><!-- 建立版面容器 -->
+          <div><!-- 建立版面容器 -->
+            <h2>當日借用狀態</h2><!-- 顯示功能區標題 -->
+            <p class="hint">姓名右側色塊的位置與長度代表使用時段；點選色塊可查看詳細資訊。</p><!-- 顯示操作說明或提示 -->
+          </div><!-- 結束 div 容器或文字區塊 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+
+        <div class="overview-chart-date-panel"><!-- 建立版面容器 -->
+          <div class="overview-date-controls" aria-label="查詢日期切換"><!-- 建立版面容器 -->
+            <button
+              id="overview-previous-button"
+              class="secondary-button"
+              type="button"
+              aria-label="前一天"
+              >&lt;</button
+            ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+            <input
+              id="overview-date"
+              type="text"
+              placeholder="YYYY-MM-DD"
+              autocomplete="off"
+              inputmode="none"
+              tabindex="-1"
+              aria-label="目前查詢日期"
+            /><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+            <button
+              id="overview-calendar-button"
+              class="overview-calendar-button"
+              type="button"
+              aria-label="開啟日曆選擇日期"
+            ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><!-- 建立向量圖示 -->
+                <path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z" /><!-- 描述圖示路徑 -->
+              </svg><!-- 結束 svg 容器或文字區塊 -->
+            </button><!-- 結束 button 容器或文字區塊 -->
+            <button
+              id="overview-next-button"
+              class="secondary-button"
+              type="button"
+              aria-label="後一天"
+              >&gt;</button
+            ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+          </div><!-- 結束 div 容器或文字區塊 -->
+          <div id="message" class="message" aria-live="polite">正在更新……</div><!-- 建立或續接 #message 介面控制項，供樣式與 JavaScript 定位 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+
+        <div class="timeline-legend" aria-label="借用狀態圖例"><!-- 建立版面容器 -->
+          <span><i class="status-completed"></i>已簽退</span><!-- 包覆一段行內文字或狀態 -->
+          <span><i class="status-ongoing"></i>使用中</span><!-- 包覆一段行內文字或狀態 -->
+          <span><i class="status-overtime"></i>超過 2 小時</span><!-- 包覆一段行內文字或狀態 -->
+          <span><i class="status-forgotten"></i>忘記簽退／跨日</span><!-- 包覆一段行內文字或狀態 -->
+          <span><i class="status-reservation"></i>預約</span><!-- 包覆一段行內文字或狀態 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+
+        <div id="overview-empty" class="empty-text overview-empty hidden"><!-- 建立或續接 #overview-empty 介面控制項，供樣式與 JavaScript 定位 -->
+          這個日期沒有簽到紀錄或預約。
+        </div><!-- 結束 div 容器或文字區塊 -->
+
+        <div
+          id="overview-timeline-scroll"
+          class="timeline-scroll"
+          tabindex="0"
+          aria-label="當日借用與預約時間軸"
+        ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+          <div id="overview-timeline-board" class="timeline-board"><!-- 建立或續接 #overview-timeline-board 介面控制項，供樣式與 JavaScript 定位 -->
+            <div id="overview-usage-rows"></div><!-- 建立或續接 #overview-usage-rows 介面控制項，供樣式與 JavaScript 定位 -->
+            <div id="overview-reservation-rows" class="timeline-reservation-group"></div><!-- 建立或續接 #overview-reservation-rows 介面控制項，供樣式與 JavaScript 定位 -->
+
+            <div class="timeline-axis-row" aria-hidden="true"><!-- 建立版面容器 -->
+              <div class="timeline-sticky-label timeline-axis-label">時間</div><!-- 建立版面容器 -->
+              <div id="overview-time-axis" class="timeline-axis-track"></div><!-- 建立或續接 #overview-time-axis 介面控制項，供樣式與 JavaScript 定位 -->
+            </div><!-- 結束 div 容器或文字區塊 -->
+          </div><!-- 結束 div 容器或文字區塊 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+      </section><!-- 結束 section 容器或文字區塊 -->
+    </main><!-- 結束 main 容器或文字區塊 -->
+
+    <dialog
+      id="overview-detail-dialog"
+      class="timeline-dialog"
+      aria-labelledby="overview-dialog-title"
+    ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+      <div class="timeline-dialog-header"><!-- 建立版面容器 -->
+        <h2 id="overview-dialog-title">詳細資訊</h2><!-- 建立或續接 #overview-dialog-title 介面控制項，供樣式與 JavaScript 定位 -->
+        <button
+          id="overview-dialog-close-icon"
+          class="food-icon-button"
+          type="button"
+          aria-label="關閉詳細資訊"
+          >×</button
+        ><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+      </div><!-- 結束 div 容器或文字區塊 -->
+      <div id="overview-dialog-body" class="timeline-dialog-body"></div><!-- 建立或續接 #overview-dialog-body 介面控制項，供樣式與 JavaScript 定位 -->
+      <button id="overview-dialog-close-button" class="primary-button" type="button"> 關閉 </button><!-- 建立或續接 #overview-dialog-close-button 介面控制項，供樣式與 JavaScript 定位 -->
+    </dialog><!-- 結束 dialog 容器或文字區塊 -->
+  </body><!-- 結束 body 容器或文字區塊 -->
+</html><!-- 結束 html 容器或文字區塊 -->
