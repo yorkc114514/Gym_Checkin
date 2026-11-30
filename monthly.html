@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"
+  ><head
+    ><meta charset="UTF-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    /><title>月度成果集卡｜運動科學實驗室簽到系統</title
+    ><link rel="stylesheet" href="./assets/styles.css" /><!-- 載入 ./assets/styles.css 樣式或外部資源 -->
+    <script type="module" src="./assets/pages/monthly.js"></script><!-- 載入 ./assets/pages/monthly.js 頁面程式；module 會使用 ES 模組相依關係 -->
+  </head><!-- 結束 head 容器或文字區塊 -->
+  <body data-page="monthly" data-title="月度成果集卡"
+    ><main class="page-container fitness-page"
+      ><div class="page-heading"
+        ><span class="training-eyebrow">MONTHLY COLLECTION · 讚啦！</span><h1>月度成果集卡</h1
+        ><p>一個月一張，把努力留下來。</p></div
+      ><div id="message" class="message" role="status">正在讀取收藏……</div
+      ><section class="card"
+        ><div class="training-heading"
+          ><h2 id="monthly-count">我的收藏</h2
+          ><button id="monthly-refresh" type="button" class="secondary-button"
+            >重新讀取</button
+          ></div
+        ><p class="hint"
+          >每月在此裝置第一次成功簽到，依本機紀錄產生上個月的卡片。每個帳號、每月份只收藏一張；下載不會重新計算。</p
+        ></section
+      ><div id="monthly-list" class="monthly-grid"></div
+      ><button id="monthly-more" type="button" class="secondary-button hidden"
+        >顯示更多月度卡</button
+      ><details class="card"
+        ><summary>計算方式與備份</summary
+        ><p
+          >總訓練量為上個月每筆重量 × 次數 × 組數的加總。大象以 5,000 kg
+          作趣味換算；單手啞鈴不自動乘二，徒手 0 kg 不估算體重。</p
+        ><p
+          >體重變化使用月內第一天與最後一天的紀錄，少於兩天不推算增減。卡片只代表領取時此手機已有的紀錄，之後補記或修改不會改變已收藏的卡。</p
+        ><p
+          >月度卡依登入帳號分開收藏；來源訓練、體重仍是此瀏覽器共用的本機資料，請勿在共用裝置混記不同人的數據。換手機可匯入同帳號的月度卡備份，不會上傳
+          Supabase。</p
+        ><div class="training-actions"
+          ><button id="monthly-export" type="button" class="primary-button">下載集卡備份</button
+          ><button id="monthly-import" type="button" class="secondary-button"
+            >匯入集卡備份</button
+          ></div
+        ><input id="monthly-file" type="file" accept=".json,application/json" hidden /><p
+          class="hint"
+          >同月份保留現有卡；最多 20 MB、1,200 張。PNG 是圖片，JSON 備份才能還原收藏。</p
+        ></details
+      ></main
+    ></body
+  ></html
+><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
