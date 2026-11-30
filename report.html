@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><!-- 開始 HTML 文件並指定語系 -->
+  <head><!-- 開始文件標題、樣式與模組設定 -->
+    <meta charset="UTF-8" /><!-- 指定文件字元編碼，正確顯示中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><!-- 設定裝置寬度與初始縮放，讓手機使用響應式版面 -->
+    <title>問題回報｜運動科學實驗室簽到系統</title><!-- 設定瀏覽器分頁標題 -->
+    <link rel="stylesheet" href="./assets/styles.css" /><!-- 載入 ./assets/styles.css 樣式或外部資源 -->
+    <script type="module" src="./assets/pages/report.js"></script><!-- 載入 ./assets/pages/report.js 頁面程式；module 會使用 ES 模組相依關係 -->
+  </head><!-- 結束 head 容器或文字區塊 -->
+  <body data-page="report" data-title="問題回報"><!-- 開始可見頁面並提供頁面識別資訊 -->
+    <main class="page-container"><!-- 開始頁面主要內容 -->
+      <div class="page-heading"><!-- 建立版面容器 -->
+        <h1>問題回報</h1><!-- 顯示頁面主標題 -->
+        <p>回報設備、環境或系統異常，系統會保存紀錄並寄送 Gmail 通知。</p><!-- 顯示操作說明或提示 -->
+      </div><!-- 結束 div 容器或文字區塊 -->
+
+      <div id="message" class="message hidden"></div><!-- 建立或續接 #message 介面控制項，供樣式與 JavaScript 定位 -->
+
+      <section class="card"><!-- 建立功能內容區 -->
+        <label for="issue-text">問題描述</label><!-- 建立輸入欄位標籤 -->
+        <textarea
+          id="issue-text"
+          minlength="5"
+          maxlength="1000"
+          placeholder="例如：除濕機無法啟動，面板顯示錯誤代碼……"
+        ></textarea><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+        <div class="textarea-footer"> <span id="issue-count">0</span>/1000 </div><!-- 建立或續接 #issue-count 介面控制項，供樣式與 JavaScript 定位 -->
+        <div class="button-stack"><!-- 建立版面容器 -->
+          <button id="issue-submit-button" class="primary-button" type="button"><!-- 建立或續接 #issue-submit-button 介面控制項，供樣式與 JavaScript 定位 -->
+            送出問題回報
+          </button><!-- 結束 button 容器或文字區塊 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+      </section><!-- 結束 section 容器或文字區塊 -->
+    </main><!-- 結束 main 容器或文字區塊 -->
+  </body><!-- 結束 body 容器或文字區塊 -->
+</html><!-- 結束 html 容器或文字區塊 -->
