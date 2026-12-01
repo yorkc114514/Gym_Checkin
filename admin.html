@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><!-- 開始 HTML 文件並指定語系 -->
+  <head><!-- 開始文件標題、樣式與模組設定 -->
+    <meta charset="UTF-8" /><!-- 指定文件字元編碼，正確顯示中文 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><!-- 設定裝置寬度與初始縮放，讓手機使用響應式版面 -->
+    <title>問題回報處理｜運動科學實驗室簽到系統</title><!-- 設定瀏覽器分頁標題 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css"
+    /><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+    <link rel="stylesheet" href="./assets/styles.css" /><!-- 載入 ./assets/styles.css 樣式或外部資源 -->
+    <script type="module" src="./assets/pages/admin.js"></script><!-- 載入 ./assets/pages/admin.js 頁面程式；module 會使用 ES 模組相依關係 -->
+  </head><!-- 結束 head 容器或文字區塊 -->
+  <body data-page="admin" data-title="問題回報處理"><!-- 開始可見頁面並提供頁面識別資訊 -->
+    <main class="page-container"><!-- 開始頁面主要內容 -->
+      <div class="page-heading"><!-- 建立版面容器 -->
+        <h1>問題回報處理</h1><!-- 顯示頁面主標題 -->
+        <p>所有已登入使用者都可查看回報紀錄，僅管理員可變更處理狀態。</p><!-- 顯示操作說明或提示 -->
+      </div><!-- 結束 div 容器或文字區塊 -->
+
+      <div id="message" class="message hidden"></div><!-- 建立或續接 #message 介面控制項，供樣式與 JavaScript 定位 -->
+
+      <section id="admin-content" class="card"><!-- 建立或續接 #admin-content 介面控制項，供樣式與 JavaScript 定位 -->
+        <p id="issue-permission-note" class="permission-note"></p><!-- 建立或續接 #issue-permission-note 介面控制項，供樣式與 JavaScript 定位 -->
+
+        <div class="issue-filter-fields"><!-- 建立版面容器 -->
+          <label for="issue-status-filter"><!-- 建立輸入欄位標籤 -->
+            顯示狀態
+            <select id="issue-status-filter"><!-- 建立或續接 #issue-status-filter 介面控制項，供樣式與 JavaScript 定位 -->
+              <option value="open">待處理</option><!-- 提供選單可選值 -->
+              <option value="resolved">已解決</option><!-- 提供選單可選值 -->
+              <option value="all">全部</option><!-- 提供選單可選值 -->
+            </select><!-- 結束 select 容器或文字區塊 -->
+          </label><!-- 結束 label 容器或文字區塊 -->
+          <label for="issue-date-filter"><!-- 建立輸入欄位標籤 -->
+            回報日期
+            <input
+              id="issue-date-filter"
+              type="text"
+              placeholder="點擊選擇日期"
+              autocomplete="off"
+              inputmode="none"
+            /><!-- 提供前一 HTML 元素的文字內容或續接其標籤屬性 -->
+          </label><!-- 結束 label 容器或文字區塊 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+
+        <div class="issue-filter-actions"><!-- 建立版面容器 -->
+          <button id="issue-date-search-button" class="primary-button" type="button"><!-- 建立或續接 #issue-date-search-button 介面控制項，供樣式與 JavaScript 定位 -->
+            查詢日期
+          </button><!-- 結束 button 容器或文字區塊 -->
+          <button id="issue-date-clear-button" class="secondary-button" type="button"><!-- 建立或續接 #issue-date-clear-button 介面控制項，供樣式與 JavaScript 定位 -->
+            全部日期
+          </button><!-- 結束 button 容器或文字區塊 -->
+          <button id="issue-refresh-button" class="secondary-button" type="button"><!-- 建立或續接 #issue-refresh-button 介面控制項，供樣式與 JavaScript 定位 -->
+            重新整理
+          </button><!-- 結束 button 容器或文字區塊 -->
+        </div><!-- 結束 div 容器或文字區塊 -->
+        <p class="date-marker-hint"><!-- 顯示操作說明或提示 -->
+          <span class="date-marker-dot" aria-hidden="true"></span><!-- 包覆一段行內文字或狀態 -->
+          日曆上的藍點代表當天有人實際簽到。
+        </p><!-- 結束 p 容器或文字區塊 -->
+
+        <p id="issue-admin-status" class="section-status" aria-live="polite"><!-- 建立或續接 #issue-admin-status 介面控制項，供樣式與 JavaScript 定位 -->
+          正在讀取問題回報……
+        </p><!-- 結束 p 容器或文字區塊 -->
+        <ul id="issue-admin-list" class="admin-issue-list"></ul><!-- 建立或續接 #issue-admin-list 介面控制項，供樣式與 JavaScript 定位 -->
+      </section><!-- 結束 section 容器或文字區塊 -->
+    </main><!-- 結束 main 容器或文字區塊 -->
+  </body><!-- 結束 body 容器或文字區塊 -->
+</html><!-- 結束 html 容器或文字區塊 -->
