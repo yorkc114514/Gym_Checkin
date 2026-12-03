@@ -13,9 +13,12 @@ export function renderMini(timer) { // 定義 renderMini()：處理 組間休息
     const button = document.createElement('button'); // 建立 button DOM 元素，供後續填值與插入
     button.type = 'button'; // 續接 renderMini() 的運算、回呼或參數：button.type = 'button';
     button.className = 'secondary-button'; // 續接 renderMini() 的運算、回呼或參數：button.className = 'secondary-button';
-    button.addEventListener('click', () => // 綁定 click 事件，交由回呼處理使用者操作
-      data.state === 'running' ? pause() : data.state === 'done' ? reset() : start(), // 續接 事件回呼() 的運算、回呼或參數：data.state === 'running' ? pause() : data.state === 'done' ? reset() : start…
-    ); // 結束 renderMini() 的目前區塊、參數或資料結構
+    button.addEventListener('click', () => { // 每次點擊依目前計時狀態執行操作
+      const state = timer.snapshot().state; // 讀取最新狀態，避免沿用建立浮窗時的舊資料
+      if (state === 'running') pause();
+      else if (state === 'done') reset();
+      else start();
+    });
     mini.append(link, button); // 將建立的節點加入父容器，形成畫面內容
     document.body.append(mini); // 將建立的節點加入父容器，形成畫面內容
   } // 結束 renderMini() 的目前區塊、參數或資料結構
