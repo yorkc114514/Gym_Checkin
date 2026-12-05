@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'; // 從 npm:@supabase
 const TAIPEI_TIME_ZONE = 'Asia/Taipei'; // 宣告不可重新指定的 TAIPEI_TIME_ZONE，供讀取 Google Calendar 預約使用
 
 const corsHeaders = { // 宣告不可重新指定的 corsHeaders，供讀取 Google Calendar 預約使用
-  'Access-Control-Allow-Origin': 'https://death-momoi.github.io', // 提供 'Access-Control-Allow-Origin': 'https://death-momoi.github.io', 文字、路徑或資料欄位值
+  'Access-Control-Allow-Origin': 'https://yorkc114514.github.io', // 提供 'Access-Control-Allow-Origin': 'https://yorkc114514.github.io', 文字、路徑或資料欄位值
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', // 提供 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-t… 文字、路徑或資料欄位值
   'Access-Control-Allow-Methods': 'POST, OPTIONS', // 提供 'Access-Control-Allow-Methods': 'POST, OPTIONS', 文字、路徑或資料欄位值
   Vary: 'Origin', // 設定 Vary 欄位的值或型別
